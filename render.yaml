@@ -1,6 +1,7 @@
 services:
   - type: web
-    name: valentine-surprise
+    name: love-surprise
     env: python
     buildCommand: pip install -r requirements.txt
-    startCommand: gunicorn love_surprise.wsgi
+    startCommand: gunicorn love_surprise.wsgi:application
+    staticPublishPath: staticfiles
