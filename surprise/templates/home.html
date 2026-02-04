@@ -1,0 +1,141 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Our Secret Place 💖</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            margin: 0;
+            padding: 0;
+            background: linear-gradient(-45deg, #ffdde1, #ee9ca7, #ff9a9e, #fad0c4);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        @keyframes gradientBG {
+            0% {background-position:0% 50%}
+            50% {background-position:100% 50%}
+            100% {background-position:0% 50%}
+        }
+
+        h1 {
+            color: #ff4d88;
+            font-size: 3em;
+            margin-top: 50px;
+        }
+
+        .typing {
+            font-size: 1.5em;
+            color: #cc0066;
+            margin: 20px 0;
+            height: 30px;
+        }
+
+        button {
+            padding: 12px 25px;
+            font-size: 16px;
+            border-radius: 25px;
+            border: none;
+            background-color: #ff4d88;
+            color: white;
+            cursor: pointer;
+            transition: transform 0.3s, background-color 0.3s;
+            margin: 5px;
+        }
+
+        button:hover {
+            transform: scale(1.1);
+            background-color: #ff6699;
+        }
+
+        .heart {
+            position: fixed;
+            bottom: -10px;
+            font-size: 24px;
+            animation: floatUp 6s linear infinite;
+        }
+
+        @keyframes floatUp {
+            0% { transform: translateY(0); opacity: 1; }
+            100% { transform: translateY(-100vh); opacity: 0; }
+        }
+
+        .gallery-preview {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-top: 20px;
+        }
+
+        .gallery-preview img {
+            width: 120px;
+            border-radius: 12px;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .gallery-preview img:hover {
+            transform: scale(1.1);
+        }
+    </style>
+</head>
+<body>
+
+<h1>hie Bebu.. 💕</h1>
+<div class="typing" id="typing"></div>
+
+<form method="POST">
+    {% csrf_token %}
+    <input type="text" name="name" placeholder="Your Name" required>
+    <br><br>
+    <input type="password" name="password" placeholder="Our secret word 💌" required>
+    <br><br>
+    <button type="submit">Unlock 💖</button>
+</form>
+
+
+
+<!-- Confetti library -->
+<script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.5.1/dist/confetti.browser.min.js"></script>
+
+<script>
+    // Floating hearts
+    function createHeart() {
+        const heart = document.createElement('div');
+        heart.classList.add('heart');
+        heart.innerHTML = '❤️';
+        heart.style.left = Math.random() * 100 + 'vw';
+        heart.style.animationDuration = (Math.random() * 3 + 3) + 's';
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 6000);
+    }
+    setInterval(createHeart, 400);
+
+    // Typing effect
+    const text = "A little surprise just for you 😌";
+    let i = 0;
+    function typingEffect() {
+        if (i < text.length) {
+            document.getElementById("typing").innerHTML += text.charAt(i);
+            i++;
+            setTimeout(typingEffect, 100);
+        }
+    }
+    typingEffect();
+
+
+    // Confetti on unlock
+    {% if request.session.unlocked %}
+    confetti({
+        particleCount: 150,
+        spread: 70,
+        origin: { y: 0.6 }
+    });
+    {% endif %}
+</script>
+
+</body>
+</html>

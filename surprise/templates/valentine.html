@@ -1,0 +1,125 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}One Important Question 💖{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    background: linear-gradient(#ffdde1, #ee9ca7);
+    height: 100vh;
+    margin: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-family: Arial;
+    overflow: hidden;
+}
+
+.box {
+    background: white;
+    padding: 40px;
+    border-radius: 25px;
+    box-shadow: 0 15px 30px rgba(0,0,0,0.25);
+    text-align: center;
+    position: relative;
+}
+
+h1 {
+    color: #ff4d88;
+    margin-bottom: 20px;
+}
+
+button {
+    padding: 12px 30px;
+    font-size: 18px;
+    border-radius: 30px;
+    border: none;
+    cursor: pointer;
+    margin: 15px;
+    transition: transform 0.2s;
+}
+
+button:hover {
+    transform: scale(1.1);
+}
+
+#yes {
+    background: #ff4d88;
+    color: white;
+    animation: heartbeat 1.5s infinite;
+}
+
+@keyframes heartbeat {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.15); }
+    100% { transform: scale(1); }
+}
+
+#no {
+    background: #ddd;
+    position: absolute;
+}
+
+.heart {
+    position: fixed;
+    font-size: 24px;
+    animation: floatUp 4s linear forwards;
+}
+
+@keyframes floatUp {
+    from { transform: translateY(0); opacity: 1; }
+    to { transform: translateY(-120vh); opacity: 0; }
+}
+</style>
+
+<div class="box">
+    <h1 id="question">Will you be my Valentine? 💘</h1>
+    <button id="yes" onclick="yesClicked()">YES 💖</button>
+    <button id="no" onmouseover="moveNo()">NO 🙃</button>
+</div>
+
+<script>
+let confirmed = false;
+
+function moveNo() {
+    const noBtn = document.getElementById("no");
+    noBtn.style.left = Math.random() * 80 + "vw";
+    noBtn.style.top = Math.random() * 80 + "vh";
+}
+
+function yesClicked() {
+    const music = document.getElementById("bgMusic");
+    music.volume = 0.2;
+    music.play();
+
+    sessionStorage.setItem("musicAllowed", "true");
+    if (!confirmed) {
+        document.getElementById("question").innerText = "Are you suuure? 😌💞";
+        confirmed = true;
+        burstHearts();
+        return;
+    }
+
+    burstHearts();
+    setTimeout(() => {
+        window.location.href = "/surprise/";
+    }, 2000);
+}
+
+function burstHearts() {
+    for (let i = 0; i < 30; i++) {
+        const heart = document.createElement("div");
+        heart.classList.add("heart");
+        heart.innerHTML = "💖";
+        heart.style.left = Math.random() * 100 + "vw";
+        heart.style.bottom = "-20px";
+        heart.style.animationDuration = (Math.random() * 2 + 2) + "s";
+        document.body.appendChild(heart);
+        setTimeout(() => heart.remove(), 4000);
+    }
+}
+</script>
+
+{% endblock %}

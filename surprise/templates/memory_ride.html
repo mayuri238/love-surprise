@@ -1,0 +1,209 @@
+{% extends "base.html" %}
+{% load static %}
+
+{% block title %}Our Memory Ride 🎢💖{% endblock %}
+
+{% block content %}
+
+<style>
+body {
+    margin: 0;
+    background: black;
+    overflow: hidden;
+    font-family: Arial;
+}
+
+/* Slide container */
+.slide {
+    position: absolute;
+    inset: 0;
+    display: none;
+    align-items: center;
+    justify-content: center;
+    flex-direction: column;
+}
+
+/* Media styling */
+.slide img,
+.slide video {
+    max-width: 90%;
+    max-height: 90%;
+    border-radius: 20px;
+    box-shadow: 0 0 40px rgba(255,105,180,0.6);
+    animation: fade 1.5s ease-in-out;
+}
+
+/* Fade animation */
+@keyframes fade {
+    from { opacity: 0; transform: scale(0.95); }
+    to   { opacity: 1; transform: scale(1); }
+}
+
+/* Caption */
+.caption {
+    margin-top: 15px;
+    color: #ffd6e8;
+    font-size: 20px;
+    text-shadow: 0 0 10px black;
+}
+</style>
+
+<!-- 🎞️ Slides -->
+
+<div class="slide">
+    <img src="{% static 'memory/1.webp' %}">
+    <div class="caption">Where it all began 🤍</div>
+</div>
+
+<div class="slide">
+    <img src="{% static 'memory/2.png' %}">
+    <div class="caption">I felt safe with you 🌸</div>
+</div>
+
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/3.mp4' %}" type="video/mp4">
+    </video>
+    <div class="caption">This moment lives in my heart 💞</div>
+</div>
+
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/4.mp4' %}" type="video/mp4">
+    </video>
+    <div class="caption"> 💞</div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/5.mp4' %}" type="video/mp4">
+    </video>
+    <div class="caption"> 💞</div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/6.mp4' %}" type="video/mp4">
+    </video>
+    <div class="caption"> 💞</div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/7.mp4' %}" type="video/mp4">
+    </video>
+    </div>
+</div>
+<div class="slide">
+    <img src="{% static 'memory/8.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/9.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/10.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+
+</div>
+<div class="slide">
+    <img src="{% static 'memory/11.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/12.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/13.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/14.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/15.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <img src="{% static 'memory/16.jpg' %}">
+    <div class="caption">🌸 💞 </div>
+   
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/17.mp4' %}" type="video/mp4">
+    </video>
+    </div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/18.mp4' %}" type="video/mp4">
+    </video>
+    </div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/19.mp4' %}" type="video/mp4">
+    </video>
+    </div>
+</div>
+<div class="slide">
+    <video muted playsinline>
+        <source src="{% static 'memory/20.mp4' %}" type="video/mp4">
+    </video>
+    </div>
+</div>
+
+<script>
+const slides = document.querySelectorAll('.slide');
+let index = 0;
+
+/* Fade-in background music (from base.html) */
+const music = document.getElementById("bgMusic");
+
+// Play only if user already allowed music
+if (music && sessionStorage.getItem("musicAllowed") === "true") {
+    music.volume = 0;
+    music.play().then(() => {
+        let v = 0;
+        const fade = setInterval(() => {
+            if (v < 0.6) {
+                v += 0.01;
+                music.volume = v;
+            } else {
+                clearInterval(fade);
+            }
+        }, 200);
+    }).catch(() => {
+        console.log("Autoplay blocked until interaction");
+    });
+}
+/* Show slide */
+function showSlide(i) {
+    slides.forEach(s => s.style.display = 'none');
+    slides[i].style.display = 'flex';
+
+    const video = slides[i].querySelector('video');
+    if (video) {
+        video.currentTime = 0;
+        video.play();
+    }
+}
+
+showSlide(index);
+
+/* Auto slideshow */
+setInterval(() => {
+    index = (index + 1) % slides.length;
+    showSlide(index);
+}, 6000);
+</script>
+
+{% endblock %}

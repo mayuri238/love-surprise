@@ -1,0 +1,92 @@
+{% load static %}
+<!DOCTYPE html>
+<html>
+<head>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>{% block title %}Love Surprise 💖{% endblock %}</title>
+
+    <style>
+        @media (max-width: 768px) {
+    h1 { font-size: 22px; }
+    h2 { font-size: 18px; }
+    p  { font-size: 15px; }
+
+    button {
+        font-size: 16px;
+        padding: 12px 20px;
+    }
+
+    .slide img,
+    .slide video {
+        max-width: 95%;
+        max-height: 70vh;
+    }
+}
+
+    .music-btn {
+        position: fixed;
+        bottom: 20px;
+        right: 20px;
+        background: #ff4d88;
+        border: none;
+        color: white;
+        font-size: 18px;
+        border-radius: 50%;
+        width: 55px;
+        height: 55px;
+        cursor: pointer;
+        box-shadow: 0 0 15px rgba(255,105,180,0.8);
+        animation: pulse 1.6s infinite;
+        z-index: 9999;
+    }
+
+    @keyframes pulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.1); }
+        100% { transform: scale(1); }
+    }
+    </style>
+</head>
+
+<body>
+
+<audio id="bgMusic" loop>
+    <source src="{% static 'music/love.mp3' %}" type="audio/mpeg">
+</audio>
+
+
+
+<button id="musicToggle" class="music-btn">🔊</button>
+
+{% block content %}{% endblock %}
+
+<script>
+const music = document.getElementById("globalMusic");
+const btn = document.getElementById("musicToggle");
+
+const savedTime = sessionStorage.getItem("musicTime");
+const isPlaying = sessionStorage.getItem("musicPlaying");
+
+if (savedTime) music.currentTime = savedTime;
+if (isPlaying === "true") music.play();
+
+btn.onclick = () => {
+    if (music.paused) {
+        music.play();
+        btn.innerText = "🔊";
+        sessionStorage.setItem("musicPlaying", "true");
+    } else {
+        music.pause();
+        btn.innerText = "🔇";
+        sessionStorage.setItem("musicPlaying", "false");
+    }
+};
+
+setInterval(() => {
+    sessionStorage.setItem("musicTime", music.currentTime);
+}, 500);
+</script>
+
+</body>
+</html>
